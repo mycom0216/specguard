@@ -1,0 +1,6 @@
+{
+  "name": "specguard", "version": "1.0.0", "private": true, "type": "module",
+  "description": "Local OpenAPI compatibility review with evidence-grounded migration guidance",
+  "engines": {"node": ">=24.0.0"},
+  "scripts": {"start": "node src/server.mjs", "test": "node --test", "demo": "node tools/demo.mjs", "docs": "node tools/docs.mjs"}
+}

@@ -1,0 +1,10 @@
+import {mkdirSync,writeFileSync} from 'node:fs';
+import {Store} from '../src/store.mjs';
+import {answer} from '../src/rag.mjs';
+import {pair} from './fixtures.mjs';
+const store=new Store();const p=pair(),result=store.compare('가상 주문 API v1 → v2',p.before,p.after);
+const rag=await answer(result.findings[0],'필수 요청값 클라이언트 수정 회귀 테스트',{model:process.env.OLLAMA_MODEL||''});
+store.saveAnswer(result.id,1,'필수 요청값 클라이언트 수정 회귀 테스트',rag);
+const evidence={measuredAt:new Date().toISOString(),node:process.version,data:'자체 작성 가상 API',comparison:result,answer:rag};
+mkdirSync(new URL('../evidence',import.meta.url),{recursive:true});writeFileSync(new URL('../evidence/demo.json',import.meta.url),JSON.stringify(evidence,null,2));
+console.log(JSON.stringify({status:result.status,breaking:result.breaking,findings:result.findings.length,ragMode:rag.mode},null,2));store.close();

@@ -1,0 +1,268 @@
+{
+  "measuredAt": "2026-12-02T00:07:30.438Z",
+  "node": "v26.13.0",
+  "mode": "source-only",
+  "model": null,
+  "description": "자체 작성 가이드 8개와 질문 10개. 검색·인용 ID 및 원문 일치 검사. 답변 사실 정확도나 일반화 성능의 측정이 아님.",
+  "summary": {
+    "cases": 10,
+    "retrievalPassed": 10,
+    "citationPassed": 10,
+    "generated": 0,
+    "sourceOnly": 8,
+    "abstained": 2
+  },
+  "results": [
+    {
+      "rule": "OPERATION_REMOVED",
+      "q": "삭제된 경로 클라이언트 API 이전 테스트",
+      "expected": "G01",
+      "ms": 1,
+      "retrievalPass": true,
+      "citationValid": true,
+      "result": {
+        "mode": "source-only",
+        "answer": "[G01] 삭제된 경로를 호출하는 소비자와 테스트를 먼저 찾습니다. 대체 endpoint와 지원 종료 일정을 API 제공자에게 확인합니다. 구버전 소비자가 남아 있다면 이전 경로의 유예 제공을 검토합니다.",
+        "sources": [
+          {
+            "id": "G01",
+            "rules": [
+              "OPERATION_REMOVED"
+            ],
+            "title": "삭제된 API 이전",
+            "text": "삭제된 경로를 호출하는 소비자와 테스트를 먼저 찾습니다. 대체 endpoint와 지원 종료 일정을 API 제공자에게 확인합니다. 구버전 소비자가 남아 있다면 이전 경로의 유예 제공을 검토합니다.",
+            "source": "https://spec.openapis.org/oas/v3.0.3.html#paths-object",
+            "score": 10.454,
+            "coverage": 0.6363636363636364
+          }
+        ],
+        "model": null,
+        "reason": "모델 미설정. 검색 원문이며 LLM 생성 답변이 아닙니다."
+      }
+    },
+    {
+      "rule": "PARAMETER_REQUIRED",
+      "q": "필수 요청값 클라이언트 수정 회귀 테스트",
+      "expected": "G02",
+      "ms": 0,
+      "retrievalPass": true,
+      "citationValid": true,
+      "result": {
+        "mode": "source-only",
+        "answer": "[G02] 새 필수 parameter 또는 요청 본문 속성에 값을 보내도록 클라이언트를 수정합니다. 기존 요청과 필수값 누락 요청을 각각 회귀 테스트합니다. 기본값이나 점진적 적용 가능 여부는 서버 구현 담당자와 합의합니다.",
+        "sources": [
+          {
+            "id": "G02",
+            "rules": [
+              "PARAMETER_REQUIRED",
+              "BODY_REQUIRED",
+              "REQUEST_REQUIRED"
+            ],
+            "title": "필수 요청값 추가",
+            "text": "새 필수 parameter 또는 요청 본문 속성에 값을 보내도록 클라이언트를 수정합니다. 기존 요청과 필수값 누락 요청을 각각 회귀 테스트합니다. 기본값이나 점진적 적용 가능 여부는 서버 구현 담당자와 합의합니다.",
+            "source": "https://spec.openapis.org/oas/v3.0.3.html#parameter-object",
+            "score": 11.0332,
+            "coverage": 1
+          }
+        ],
+        "model": null,
+        "reason": "모델 미설정. 검색 원문이며 LLM 생성 답변이 아닙니다."
+      }
+    },
+    {
+      "rule": "TYPE_CHANGED",
+      "q": "타입 변경 직렬화 코드 경계값 테스트",
+      "expected": "G03",
+      "ms": 0,
+      "retrievalPass": true,
+      "citationValid": true,
+      "result": {
+        "mode": "source-only",
+        "answer": "[G03] 변경 위치가 요청인지 응답인지 확인하고 직렬화 또는 역직렬화 코드를 수정합니다. 숫자와 문자열 변환은 손실이나 잘못된 입력을 만들 수 있으므로 경계값을 테스트합니다. 구버전 클라이언트와의 공존이 필요하면 별도 버전 제공을 검토합니다.",
+        "sources": [
+          {
+            "id": "G03",
+            "rules": [
+              "TYPE_CHANGED"
+            ],
+            "title": "타입 변경 대응",
+            "text": "변경 위치가 요청인지 응답인지 확인하고 직렬화 또는 역직렬화 코드를 수정합니다. 숫자와 문자열 변환은 손실이나 잘못된 입력을 만들 수 있으므로 경계값을 테스트합니다. 구버전 클라이언트와의 공존이 필요하면 별도 버전 제공을 검토합니다.",
+            "source": "https://spec.openapis.org/oas/v3.0.3.html#data-types",
+            "score": 12.4537,
+            "coverage": 1
+          }
+        ],
+        "model": null,
+        "reason": "모델 미설정. 검색 원문이며 LLM 생성 답변이 아닙니다."
+      }
+    },
+    {
+      "rule": "ENUM_CHANGED",
+      "q": "응답 enum 값 확대 기본 처리 테스트",
+      "expected": "G04",
+      "ms": 1,
+      "retrievalPass": true,
+      "citationValid": true,
+      "result": {
+        "mode": "source-only",
+        "answer": "[G04] 요청 enum이 축소되면 더 이상 허용되지 않는 값을 전송하지 않도록 수정합니다. 응답 enum이 확대되면 알 수 없는 값에 대한 기본 처리와 로깅을 추가합니다. 실제 서버의 허용값과 명세가 일치하는지 확인합니다.",
+        "sources": [
+          {
+            "id": "G04",
+            "rules": [
+              "ENUM_CHANGED"
+            ],
+            "title": "enum 허용값 변경",
+            "text": "요청 enum이 축소되면 더 이상 허용되지 않는 값을 전송하지 않도록 수정합니다. 응답 enum이 확대되면 알 수 없는 값에 대한 기본 처리와 로깅을 추가합니다. 실제 서버의 허용값과 명세가 일치하는지 확인합니다.",
+            "source": "https://spec.openapis.org/oas/v3.0.3.html#schema-object",
+            "score": 7.7183,
+            "coverage": 0.625
+          }
+        ],
+        "model": null,
+        "reason": "모델 미설정. 검색 원문이며 LLM 생성 답변이 아닙니다."
+      }
+    },
+    {
+      "rule": "RESPONSE_PROPERTY_REMOVED",
+      "q": "응답 속성 삭제 파서 회귀 테스트",
+      "expected": "G05",
+      "ms": 0,
+      "retrievalPass": true,
+      "citationValid": true,
+      "result": {
+        "mode": "source-only",
+        "answer": "[G05] 삭제되거나 필수 보장이 사라진 응답 속성에 의존하는 파서와 화면을 확인합니다. 필드 누락과 성공 상태 코드 변경을 회귀 테스트합니다. 대체 필드가 명세에 없다면 이름이나 값을 추측하지 말고 제공자에게 확인합니다.",
+        "sources": [
+          {
+            "id": "G05",
+            "rules": [
+              "RESPONSE_PROPERTY_REMOVED",
+              "RESPONSE_REQUIRED_REMOVED",
+              "JSON_RESPONSE_REMOVED",
+              "RESPONSE_REMOVED"
+            ],
+            "title": "응답 계약 삭제 대응",
+            "text": "삭제되거나 필수 보장이 사라진 응답 속성에 의존하는 파서와 화면을 확인합니다. 필드 누락과 성공 상태 코드 변경을 회귀 테스트합니다. 대체 필드가 명세에 없다면 이름이나 값을 추측하지 말고 제공자에게 확인합니다.",
+            "source": "https://spec.openapis.org/oas/v3.0.3.html#response-object",
+            "score": 6.275,
+            "coverage": 1
+          }
+        ],
+        "model": null,
+        "reason": "모델 미설정. 검색 원문이며 LLM 생성 답변이 아닙니다."
+      }
+    },
+    {
+      "rule": "PARAMETER_REMOVED",
+      "q": "삭제된 요청 parameter 전송 서버 오류",
+      "expected": "G06",
+      "ms": 0,
+      "retrievalPass": true,
+      "citationValid": true,
+      "result": {
+        "mode": "source-only",
+        "answer": "[G06] 삭제된 요청 parameter나 속성이 서버에서 무시되는지 오류가 되는지 확인합니다. 클라이언트가 보내는 실제 요청을 점검하고 제거된 입력의 전송을 중단할지 결정합니다. 명세 차이만으로 서버의 런타임 동작을 확정할 수 없습니다.",
+        "sources": [
+          {
+            "id": "G06",
+            "rules": [
+              "PARAMETER_REMOVED",
+              "REQUEST_PROPERTY_REMOVED",
+              "JSON_BODY_REMOVED"
+            ],
+            "title": "요청 지원 제거 검토",
+            "text": "삭제된 요청 parameter나 속성이 서버에서 무시되는지 오류가 되는지 확인합니다. 클라이언트가 보내는 실제 요청을 점검하고 제거된 입력의 전송을 중단할지 결정합니다. 명세 차이만으로 서버의 런타임 동작을 확정할 수 없습니다.",
+            "source": "https://spec.openapis.org/oas/v3.0.3.html#request-body-object",
+            "score": 7.5377,
+            "coverage": 1
+          }
+        ],
+        "model": null,
+        "reason": "모델 미설정. 검색 원문이며 LLM 생성 답변이 아닙니다."
+      }
+    },
+    {
+      "rule": "NULLABILITY_CHANGED",
+      "q": "응답 null 분기 필드 누락 테스트",
+      "expected": "G07",
+      "ms": 0,
+      "retrievalPass": true,
+      "citationValid": true,
+      "result": {
+        "mode": "source-only",
+        "answer": "[G07] 요청 null 허용이 제거되면 값을 생략하거나 유효한 값으로 보내도록 수정합니다. 응답이 새로 null을 허용하면 소비자에서 null 분기와 화면 표시를 추가합니다. null과 필드 누락은 다른 상태이므로 각각 테스트합니다.",
+        "sources": [
+          {
+            "id": "G07",
+            "rules": [
+              "NULLABILITY_CHANGED"
+            ],
+            "title": "null 처리 계약 변경",
+            "text": "요청 null 허용이 제거되면 값을 생략하거나 유효한 값으로 보내도록 수정합니다. 응답이 새로 null을 허용하면 소비자에서 null 분기와 화면 표시를 추가합니다. null과 필드 누락은 다른 상태이므로 각각 테스트합니다.",
+            "source": "https://spec.openapis.org/oas/v3.0.3.html#schema-object",
+            "score": 8.274,
+            "coverage": 1
+          }
+        ],
+        "model": null,
+        "reason": "모델 미설정. 검색 원문이며 LLM 생성 답변이 아닙니다."
+      }
+    },
+    {
+      "rule": "OPERATION_ADDED",
+      "q": "추가된 API 신규 endpoint 통합 테스트",
+      "expected": "G08",
+      "ms": 0,
+      "retrievalPass": true,
+      "citationValid": true,
+      "result": {
+        "mode": "source-only",
+        "answer": "[G08] 추가된 API는 기존 호출 삭제를 의미하지 않습니다. 신규 endpoint를 사용하려면 요청과 응답 계약을 확인하고 통합 테스트를 작성합니다. 이 도구는 서버 구현이나 인증 동작을 실행해 확인하지 않습니다.",
+        "sources": [
+          {
+            "id": "G08",
+            "rules": [
+              "OPERATION_ADDED"
+            ],
+            "title": "새 API 도입 검토",
+            "text": "추가된 API는 기존 호출 삭제를 의미하지 않습니다. 신규 endpoint를 사용하려면 요청과 응답 계약을 확인하고 통합 테스트를 작성합니다. 이 도구는 서버 구현이나 인증 동작을 실행해 확인하지 않습니다.",
+            "source": "https://spec.openapis.org/oas/v3.0.3.html#operation-object",
+            "score": 10.0289,
+            "coverage": 1
+          }
+        ],
+        "model": null,
+        "reason": "모델 미설정. 검색 원문이며 LLM 생성 답변이 아닙니다."
+      }
+    },
+    {
+      "rule": "PARAMETER_REQUIRED",
+      "q": "목성 위성 공전주기",
+      "expected": null,
+      "ms": 0,
+      "retrievalPass": true,
+      "citationValid": true,
+      "result": {
+        "mode": "abstained",
+        "answer": "이 변경 항목에 맞는 질문 근거를 찾지 못했습니다. 변경 내용과 관련된 용어로 질문을 좁혀 주세요.",
+        "sources": [],
+        "model": null
+      }
+    },
+    {
+      "rule": "TYPE_CHANGED",
+      "q": "바나나 요리법 열대기후",
+      "expected": null,
+      "ms": 0,
+      "retrievalPass": true,
+      "citationValid": true,
+      "result": {
+        "mode": "abstained",
+        "answer": "이 변경 항목에 맞는 질문 근거를 찾지 못했습니다. 변경 내용과 관련된 용어로 질문을 좁혀 주세요.",
+        "sources": [],
+        "model": null
+      }
+    }
+  ]
+}

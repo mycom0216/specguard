@@ -1,0 +1,41 @@
+{
+  "checkedAt": "2026-12-02T00:19:31.291Z",
+  "description": "문서 파일·링크·SVG 경로·언어·필수 개요와 목차 검사. 인쇄 페이지별 시각 검수는 수행하지 않음.",
+  "checks": [
+    {
+      "file": "01-requirements-analysis.html",
+      "links": "passed",
+      "korean": true
+    },
+    {
+      "file": "02-requirements-specification.html",
+      "links": "passed",
+      "korean": true
+    },
+    {
+      "file": "03-development-schedule.html",
+      "links": "passed",
+      "korean": true
+    },
+    {
+      "file": "04-data-dictionary.html",
+      "links": "passed",
+      "korean": true
+    },
+    {
+      "file": "05-flowchart.html",
+      "links": "passed",
+      "korean": true
+    },
+    {
+      "file": "06-portfolio.html",
+      "links": "passed",
+      "korean": true
+    },
+    {
+      "file": "index.html",
+      "links": "passed",
+      "korean": true
+    }
+  ]
+}

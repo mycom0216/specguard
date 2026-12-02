@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-02",
+  "owner": "mycom0216",
+  "reviewed": [
+    "WmsCore",
+    "OpsMate",
+    "whygit",
+    "flaky-hunter",
+    "local-rag-assistant",
+    "qualitymate",
+    "replaygate",
+    "access-trace"
+  ],
+  "selection": "OpenAPI 계약 변경 분석 + 근거 기반 이전 안내"
+}
