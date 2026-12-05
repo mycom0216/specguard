@@ -3,6 +3,7 @@ export class InputError extends Error { constructor(message, status=400) { super
 const methods=['get','put','post','delete','patch','head','options','trace'];
 const obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const same=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));
+// 객체 키만 정렬해 입력 키 순서와 무관한 해시를 만든다. 배열 순서는 그대로 보존하므로 순서가 있는 값까지 동일하다고 보지 않는다.
 function canonical(x){return Array.isArray(x)?x.map(canonical):obj(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;}
 export const digest=x=>createHash('sha256').update(JSON.stringify(canonical(x))).digest('hex');
 export const ptr=s=>String(s).replaceAll('~','~0').replaceAll('/','~1');
@@ -23,6 +24,7 @@ function schema(s, at, warnings){
   if(s.enum!==undefined&&(!Array.isArray(s.enum)||s.enum.some(x=>x!==null&&!['string','number','boolean'].includes(typeof x)))) throw new InputError(`${at}: enum 형식 오류`);
   if(s.nullable!==undefined&&typeof s.nullable!=='boolean') throw new InputError(`${at}: nullable 형식 오류`);
 }
+// 형식 오류는 분석을 중단하지만 미지원 속성은 경고로 남긴다. 분석 결과는 OpenAPI 전체나 실제 서버 동작의 호환성 인증이 아니다.
 export function validate(spec){
   if(!obj(spec)||!/^3\.0\.\d+$/.test(spec.openapi||'')||!obj(spec.info)||typeof spec.info.title!=='string'||typeof spec.info.version!=='string'||!obj(spec.paths)) throw new InputError('OpenAPI 3.0.x JSON의 info.title, info.version, paths가 필요합니다.');
   const warnings=new Set(); let count=0;
@@ -79,6 +81,7 @@ export function analyze(before,after){
   const warnings=[...new Set([...validate(before).map(x=>'기준 '+x),...validate(after).map(x=>'변경 '+x)])];
   const findings=[];
   const add=(rule,severity,at,oldValue,newValue,message)=>findings.push({id:findings.length+1,rule,severity,pointer:at,before:oldValue??null,after:newValue??null,message});
+  // 요청에선 기존 클라이언트가 보냈던 값이 계속 허용되는지 본다. 응답에선 기존 클라이언트가 처리하지 못할 값이 새로 나오는지 보므로 enum/null 비교 방향이 반대다.
   function primitive(a,b,at,direction){
     if(!a||!b) return;
     if(a.type!==b.type) add('TYPE_CHANGED','breaking',at+'/type',a.type,b.type,'타입이 변경되어 소비자 코드 검토가 필요합니다.');
@@ -96,6 +99,7 @@ export function analyze(before,after){
       else primitive(av,bv,loc,direction);
     }
   }
+  // 기존 작업을 먼저 순회하며 삭제·계약 축소를 찾는다. 신규 작업은 뒤에서 별도로 세므로 기존 API의 실패와 섞이지 않는다.
   for(const path of Object.keys(before.paths).sort()) for(const method of methods){
     const a=before.paths[path][method];if(!a) continue;
     const at=`/paths/${ptr(path)}/${method}`, b=after.paths[path]?.[method];

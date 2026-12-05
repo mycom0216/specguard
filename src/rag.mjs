@@ -6,6 +6,7 @@ export function tokenize(text){
   return words.flatMap(w=>/^[가-힣]+$/.test(w)&&w.length>1?Array.from({length:w.length-1},(_,i)=>w.slice(i,i+2)):[w]);
 }
 export function retrieve(question,rule){
+  // 질문 점수를 매기기 전에 해당 변경 규칙을 설명하는 자료로 후보를 제한한다. 다른 변경 유형의 높은 검색 점수가 현재 항목의 근거가 될 수 없다.
   const corpus=guides.filter(g=>g.rules.includes(rule));if(!corpus.length) return [];
   const q=[...new Set(tokenize(question))], docs=guides.map(g=>tokenize(g.title+' '+g.text));
   const avg=docs.reduce((a,d)=>a+d.length,0)/docs.length;
@@ -22,6 +23,7 @@ export async function answer(finding,question,{model=process.env.OLLAMA_MODEL||'
   if(typeof question!=='string'||question.trim().length<2||question.length>500) throw new InputError('질문은 2~500자입니다.');
   const sources=retrieve(question,finding.rule);
   if(!sources.length) return {mode:'abstained',answer:'이 변경 항목에 맞는 질문 근거를 찾지 못했습니다. 변경 내용과 관련된 용어로 질문을 좁혀 주세요.',sources:[],model:null};
+  // 검색 근거가 있더라도 모델을 사용하지 못하면 생성 결과 대신 근거 원문과 사유를 보여 준다. 어느 경로에서도 분석 판정 자체는 바꾸지 않는다.
   const fallback=reason=>({mode:'source-only',answer:sources.map(g=>`[${g.id}] ${g.text}`).join('\n\n'),sources,model:null,reason});
   if(!model) return fallback('모델 미설정. 검색 원문이며 LLM 생성 답변이 아닙니다.');
   try{

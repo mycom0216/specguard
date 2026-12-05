@@ -10,6 +10,7 @@ export class Store {
   compare(label,before,after){
     if(typeof label!=='string'||!label.trim()||label.length>100) throw new InputError('분석 이름은 1~100자입니다.');
     const result=analyze(before,after);let id;
+    // 분석 헤더와 발견 항목을 단일 트랜잭션으로 저장한다. 중간 삽입에 실패하면 화면에서 항목 없는 분석 행만 조회되지 않도록 전체를 되돌린다.
     this.db.exec('BEGIN IMMEDIATE');
     try{
       id=Number(this.db.prepare('INSERT INTO comparisons(label,before_json,after_json,before_hash,after_hash,status) VALUES(?,?,?,?,?,?)').run(label.trim(),JSON.stringify(before),JSON.stringify(after),result.beforeHash,result.afterHash,result.status).lastInsertRowid);
@@ -26,6 +27,7 @@ export class Store {
     return {id:r.id,label:r.label,created_at:r.created_at,...result};
   }
   saveAnswer(id,findingId,q,result){
+    // 화면에 표시한 항목 번호 ordinal은 분석별 번호다. 답변 외래키에 쓸 내부 행 ID는 분석 ID와 ordinal을 함께 조회해야 얻을 수 있다.
     this.get(id); const f=this.db.prepare('SELECT id FROM findings WHERE comparison_id=? AND ordinal=?').get(id,findingId);
     if(!f) throw new InputError('변경 항목을 찾을 수 없습니다.',404);
     return Number(this.db.prepare('INSERT INTO answers(finding_id,question,mode,result_json) VALUES(?,?,?,?)').run(f.id,q,result.mode,JSON.stringify(result)).lastInsertRowid);
