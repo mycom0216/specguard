@@ -6,6 +6,7 @@ import {Store} from './store.mjs';
 import {InputError} from './analyzer.mjs';
 import {answer} from './rag.mjs';
 export function createServer(store,{model=process.env.OLLAMA_MODEL||''}={}){
+  // 정적 파일은 URL을 실제 경로에 그대로 더하지 않고 이름 목록에서 골라 응답한다. API 요청은 아래 분기에서 별도로 일치시킨다.
   const files={'/':['index.html','text/html; charset=utf-8'],'/app.js':['app.js','text/javascript; charset=utf-8'],'/style.css':['style.css','text/css; charset=utf-8']};
   return http.createServer(async(req,res)=>{
     const send=(status,value)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(JSON.stringify(value));};
@@ -21,6 +22,7 @@ export function createServer(store,{model=process.env.OLLAMA_MODEL||''}={}){
       if(req.method==='GET'&&match){const id=Number(match[1]);return send(200,match[2]==='/answers'?store.answers(id):store.get(id));}
       if(req.method!=='POST') throw new InputError('경로를 찾을 수 없습니다.',404);
       if(!(req.headers['content-type']||'').startsWith('application/json')) throw new InputError('application/json을 사용하십시오.',415);
+      // 전체 요청을 모아 JSON을 해석하기 전에 누적 바이트를 제한한다. 문자 수가 아니라 수신한 바이트 수이므로 한글처럼 여러 바이트인 문자도 크기에 반영된다.
       const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>1024*1024) throw new InputError('요청 크기는 1MiB 이하입니다.',413);chunks.push(chunk);}
       let body;try{body=JSON.parse(Buffer.concat(chunks).toString('utf8'));}catch{throw new InputError('JSON 문법 오류입니다.');}
       if(!body||typeof body!=='object'||Array.isArray(body)) throw new InputError('JSON 객체가 필요합니다.');
