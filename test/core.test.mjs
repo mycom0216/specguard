@@ -19,6 +19,7 @@ test('새 필수 parameter',()=>assert.ok(has(run(b=>get(b).parameters.push({in:
 test('새 선택 parameter는 breaking 아님',()=>assert.equal(run(b=>get(b).parameters.push({in:'query',name:'page',schema:{type:'integer'}})).breaking,0));
 test('parameter 삭제는 수동 검토',()=>{const r=run(b=>get(b).parameters=[]);assert.ok(has(r,'PARAMETER_REMOVED'));assert.equal(r.status,'REVIEW');});
 test('타입 변경',()=>assert.ok(has(run(b=>resp(b).properties.id.type='string'),'TYPE_CHANGED')));
+// 요청의 새 제한은 기존 소비자가 쓰던 값을 거절할 수 있고, 응답 선택지 확대는 기존 소비자에게 미지의 값을 보낼 수 있다.
 test('요청 enum 축소',()=>assert.ok(has(run(b=>get(b).parameters[0].schema.enum=['paid']),'ENUM_CHANGED')));
 test('요청 enum 확대는 breaking 아님',()=>assert.equal(run(b=>get(b).parameters[0].schema.enum.push('cancelled')).breaking,0));
 test('응답 enum 확대',()=>assert.ok(has(run(b=>resp(b).properties.status.enum.push('cancelled')),'ENUM_CHANGED')));
@@ -38,6 +39,7 @@ test('중복 parameter 거절',()=>{const a=base();get(a).parameters.push(struct
 test('잘못된 required 거절',()=>{const a=base();body(a).required.push('missing');assert.throws(()=>validate(a),/정의되지/);});
 test('키 순서와 hash',()=>assert.equal(digest({a:1,b:2}),digest({b:2,a:1})));
 test('샘플의 기대 9 breaking + 1 info',()=>{const {before,after}=pair();const r=analyze(before,after);assert.equal(r.breaking,9);assert.equal(r.findings.length,10);assert.deepEqual(r.warnings,[]);});
+// 변경 위치 문자열만 맞는지 보지 않고 실제 명세를 따라가 새 값에 닿는지 확인한다.
 test('실제 JSON pointer로 타입 변경 접근',()=>{const {before,after}=pair(),r=analyze(before,after);const f=r.findings.find(x=>x.rule==='TYPE_CHANGED');const value=f.pointer.slice(1).split('/').map(x=>x.replaceAll('~1','/').replaceAll('~0','~')).reduce((x,k)=>x[k],after);assert.equal(value,'string');});
 test('DB 영속성 및 분석 실패 원자성',()=>{const dir=mkdtempSync(join(tmpdir(),'specguard-'));let s;try{s=new Store(join(dir,'db.sqlite'));const p=pair();const r=s.compare('실제 시험',p.before,p.after);assert.throws(()=>s.compare('bad',{},{}));assert.equal(s.list().length,1);s.close();s=new Store(join(dir,'db.sqlite'));assert.equal(s.get(r.id).breaking,9);assert.throws(()=>s.get(999),/찾을/);}finally{s?.close();rmSync(dir,{recursive:true,force:true});}});
 test('RAG 규칙 범위와 근거 검색',()=>{const r=retrieve('필수 요청값 클라이언트 수정 회귀 테스트','PARAMETER_REQUIRED');assert.equal(r[0].id,'G02');assert.ok(r[0].score>0);});
