@@ -77,6 +77,8 @@ function content(c,at,w){
 }
 const jsonSchema=x=>x?.content?.['application/json']?.schema;
 const params=op=>new Map((op.parameters||[]).map(p=>[p.in+':'+p.name,p]));
+// API 변경은 요청과 응답에서 영향 방향이 다릅니다. 예를 들어 요청 제약이 좁아지면 예전 요청이 거절될 수 있습니다.
+// 규칙을 확인할 때는 변경 전후 명세와 변경된 필드가 요청인지 응답인지를 함께 보세요.
 export function analyze(before,after){
   const warnings=[...new Set([...validate(before).map(x=>'기준 '+x),...validate(after).map(x=>'변경 '+x)])];
   const findings=[];
